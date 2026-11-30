@@ -1,6 +1,6 @@
 # Android Build
 
-Package: `com.mergebloom.game` · Name: Merge & Bloom · v1.0.0 (code 1) · portrait · min SDK per Godot 4.4 defaults (API 24+), target 34 · permissions: INTERNET, ACCESS_NETWORK_STATE, AD_ID (ads only) · renderer gl_compatibility.
+Package: `com.mergebloom.game` · Name: Merge & Bloom · v1.0.0 (code 1) · portrait · min SDK per Godot 4.7 defaults (API 24+), target 34 · permissions: INTERNET, ACCESS_NETWORK_STATE, AD_ID (ads only) · renderer gl_compatibility.
 
 ## Validated toolchain (2026-11-30, this machine)
 - Godot 4.7.2 stable (win64 editor, headless) + export templates `4.7.2.stable` (incl. `android_source.zip` installed to `android/build/` + `android/.build_version` = `4.7.2.stable`).
@@ -14,8 +14,12 @@ Package: `com.mergebloom.game` · Name: Merge & Bloom · v1.0.0 (code 1) · port
 - `Android` → `export/merge_bloom.apk` (gradle build).
 - `Android AAB (Play)` → `export/merge_bloom.aab`.
 
+## Signing notes
+- `--export-debug` uses `keystore/debug*` (dev, `export/debug.keystore` + android/androiddebugkey).
+- `--export-release` requires `keystore/release*` — preset.0 has none, so release-mode export fails with "Could not find keystore". For Play, add a dedicated release keystore (CI secrets, never commit); preset.1 already has `keystore/release` wired for that cutover.
+
 ## Steps (on a machine with Godot + JDK 17 + Android SDK + keystore)
-1. Open project in Godot 4.4, install Android export templates (matching version).
+1. Open project in Godot 4.7.2, install Android export templates (matching version).
 2. `Project → Install Android Build Template` (for the AdMob plugin step later).
 3. Fill signing: DO NOT commit keystores. `export/release.keystore` excluded; pass via env/CI secrets.
 4. `Project → Export → Android` → build APK; test on mid-range device (install, offline play, background/resume, 30-min soak).

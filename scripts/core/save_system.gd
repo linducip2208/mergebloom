@@ -149,7 +149,7 @@ func _push_backup_restore(reason: String) -> void:
 			var parsed = JSON.parse_string(f.get_as_text())
 			if parsed is Dictionary and parsed.has("payload"):
 				var payload: Dictionary = parsed["payload"]
-				if _checksum(JSON.stringify(payload)) == str(parsed.get("checksum", "")):
+				if _checksum(JSON.stringify(_canonical(payload))) == str(parsed.get("checksum", "")):
 					data = default_data()
 					for k in payload.get("player", {}).keys():
 						data["player"][k] = payload["player"][k]

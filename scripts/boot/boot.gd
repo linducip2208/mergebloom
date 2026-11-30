@@ -3,6 +3,7 @@ extends Node
 
 func _ready() -> void:
 	AnalyticsService.track("game_started", {})
+	AdService.initialize_with_consent()
 	var menu := load("res://scenes/menus/main_menu.tscn") as PackedScene
 	if menu == null:
 		push_error("Boot: main_menu.tscn missing")

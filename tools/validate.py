@@ -145,7 +145,7 @@ for req_s in ["scenes/menus/main_menu.tscn","scenes/menus/level_select.tscn","sc
 pg=open(os.path.join(ROOT,"project.godot"),encoding="utf-8").read()
 for a in ["EventBus","SaveSystem","GameState","ItemDB","LevelManager","EconomyService","EnergyService","AdService","AudioService","QuestManager","OrderManager","RestorationManager","DailyRewards","GeneratorDB","ConfigLoader","AnalyticsService","CollectionTracker"]:
     ok("autoload "+a, a in pg)
-ok("portrait orientation", 'orientation' in pg and '"portrait"' in pg or "portrait" in pg)
+ok("portrait orientation", 'orientation' in pg and ('orientation=1' in pg or '"portrait"' in pg))
 ok("mobile renderer", "mobile" in pg.lower() and "gl_compatibility" in pg)
 
 # 9. audio assets exist
@@ -221,6 +221,10 @@ if os.path.exists(os.path.join(ROOT, "export/merge_bloom.aab")):
     anames = _zf2.ZipFile(os.path.join(ROOT, "export/merge_bloom.aab")).namelist()
     ok("aab bundle config", "BundleConfig.pb" in anames)
     ok("aab base manifest", any(n.endswith("AndroidManifest.xml") for n in anames))
+    src_ad = open(os.path.join(ROOT, "scripts/ads/ad_service.gd"), encoding="utf-8").read()
+    ok("ads native backend", "PoingGodotAdMob" in src_ad and "RewardedAdLoader" in src_ad and "UserMessagingPlatform" in src_ad)
+    ok("ads plugin installed", os.path.exists(os.path.join(ROOT, "addons/admob/plugin.cfg")))
+    ok("ads android template", os.path.exists(os.path.join(ROOT, "addons/admob/android/bin/ads/poing_godot_admob_ads.gd")))
 src = open(os.path.join(ROOT, "scenes/gameplay/merge_item.gd"), encoding="utf-8").read()
 ok("tap dedup guard present", "_last_tap" in src)
 

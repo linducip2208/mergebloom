@@ -24,7 +24,7 @@ func _build() -> void:
 		bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 		add_child(bg)
 	var box := VBoxContainer.new()
-	box.set_anchors_preset(Control.PRESET_CENTER)
+	box.set_anchors_preset(Control.PRESET_FULL_RECT)
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 18)
 	add_child(box)
@@ -55,6 +55,7 @@ func _build() -> void:
 		var b := Button.new()
 		b.text = def[0]
 		b.custom_minimum_size = Vector2(420, 64)
+		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		b.add_theme_font_size_override("font_size", 28)
 		b.pressed.connect(Callable(self, def[1]))
 		box.add_child(b)
@@ -63,6 +64,7 @@ func _build() -> void:
 	var mute := Button.new()
 	mute.text = "🔊 Sound: On"
 	mute.custom_minimum_size = Vector2(420, 56)
+	mute.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	mute.pressed.connect(_on_mute.bind(mute))
 	box.add_child(mute)
 	AudioService.play_music("res://assets/audio/music_theme.wav")
@@ -125,7 +127,9 @@ func _toast(msg: String) -> void:
 	var t := Label.new()
 	t.text = msg
 	t.add_theme_font_size_override("font_size", 24)
-	t.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	t.position.y -= 140
 	add_child(t)
 	var tw := create_tween()
 	tw.tween_interval(1.6)

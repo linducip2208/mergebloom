@@ -21,6 +21,8 @@ func can_claim() -> bool:
 	return str(SaveSystem.get_player_value("last_daily_reward", "")) != _today()
 
 func claim(double_with_ad: bool = false) -> Dictionary:
+	## double_with_ad MUST only be true after a verified rewarded callback
+	## (AdService on_user_earned_reward). Never set from a tap/close path.
 	if not can_claim():
 		return {"ok": false, "reason": "already_claimed"}
 	var last := str(SaveSystem.get_player_value("last_daily_reward", ""))

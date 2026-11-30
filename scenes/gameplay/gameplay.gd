@@ -34,6 +34,8 @@ func _ready() -> void:
 	_maybe_tutorial()
 	_refresh_all()
 	AudioService.play_music("res://assets/audio/music_theme.wav")
+	AdService.preload_rewarded()
+	AdService.preload_interstitial()
 
 # ---------- Setup ----------
 func _setup_board() -> void:
@@ -195,7 +197,9 @@ func _render_board() -> void:
 
 func _on_board_changed() -> void:
 	SaveSystem.mark_dirty()
-	SaveSystem.set_player_value("board", {"level": level_id, "items": board.to_snapshot()["items"]})
+	var snap: Dictionary = board.to_snapshot()
+	snap["level"] = level_id
+	SaveSystem.set_player_value("board", snap)
 	for i in views.keys():
 		var mv: MergeItemView = views[i] as MergeItemView
 		mv.item = board.get_cell(i)
@@ -323,7 +327,7 @@ func _on_generate(gid: String) -> void:
 
 func _offer_energy_ad() -> void:
 	AdService.show_rewarded("low_energy", func(result: Dictionary) -> void:
-		if result.get("ok"):
+		if result.get("ok") and bool(result.get("verified", false)):
 			EnergyService.add(30)
 			_refresh_all()
 		else:
@@ -458,8 +462,9 @@ func _drag_move(from_c: int, to_c: int) -> void:
 			if _same_identity(board.get_cell(i), a):
 				cells.append(i)
 		if cells.size() >= 3:
-			# Prefer the drop target as landing cell.
+			# Prefer the drop target as landing cell; consume 3 DISTINCT cells.
 			cells.erase(to_c)
+			cells.erase(from_c)
 			_do_merge([from_c, cells[0], to_c] if from_c != to_c else cells.slice(0, 3))
 		else:
 			_flash_objective("Need 3 identical to merge")

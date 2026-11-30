@@ -73,6 +73,8 @@ func produce(board, cell: int, generator_id: String) -> Dictionary:
 	var lvl_out: int = mini(4, 1 + int(int(st.get("level", 1)) - 1) / 2)
 	var tier := lvl_out
 	var item_id: String = ItemDefsRef.item_id_of(chain, tier, ItemDB.db)
+	if item_id == "":
+		return {"ok": false, "reason": "no_result_item"}
 	var item := {"item_id": item_id, "chain": chain, "tier": tier}
 	if not board.place(item, target):
 		return {"ok": false, "reason": "cell_blocked"}

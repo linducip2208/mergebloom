@@ -142,7 +142,7 @@ func _fill(body: VBoxContainer) -> void:
 			ad.text = "🎬 Watch ad for +30 ⚡"
 			ad.pressed.connect(func() -> void:
 				AdService.show_rewarded("settings_bonus", func(r: Dictionary) -> void:
-					if r.get("ok"):
+					if r.get("ok") and bool(r.get("verified", false)):
 						EnergyService.add(30)))
 			body.add_child(ad)
 			var pr := Button.new()
@@ -204,7 +204,13 @@ func _fill(body: VBoxContainer) -> void:
 			for n in newly:
 				_body_label(body, "🌍 %s restored to stage %d!" % [str(n.get("area", "")), int(n.get("stage", 0))], 20)
 		"privacy":
-			_body_label(body, "Merge & Bloom works fully offline. No account, no personal data collection in MVP. Ads (test mode) require consent where applicable.", 20)
+			_body_label(body, "Merge & Bloom works fully offline. No account, no personal data collection in MVP. Ads use Google test units in development builds; on Android the UMP consent form governs personalized ads. Hosted privacy policy URL: TBD before Play release (see Play listing).", 20)
+			var ump := Button.new()
+			ump.text = "🔍 Re-check ad consent (UMP)"
+			ump.pressed.connect(func() -> void:
+				AdService.recheck_privacy_options()
+				queue_free())
+			body.add_child(ump)
 			var g := Button.new()
 			g.text = "✅ Grant ad consent"
 			g.pressed.connect(func() -> void: AdService.set_consent(true); queue_free())

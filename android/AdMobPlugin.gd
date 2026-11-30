@@ -1,21 +1,19 @@
 extends Node
-## AdMobPlugin (Android stub): swap with real Google Mobile Ads godot plugin.
-## Core game only talks to AdService; this file documents the native boundary.
-## Real integration: add godot-google-mobile-ads plugin to addons/, set test
-## IDs below, wire _on_reward_earned -> AdService callback. Never ship test IDs.
-
-const TEST_APP_ID := "ca-app-pub-3940256099942544~3347511713"
-const TEST_REWARDED_ID := "ca-app-pub-3940256099942544/5224354917"
-const TEST_INTERSTITIAL_ID := "ca-app-pub-3940256099942544/1033173712"
-
-var _available := false
-
-func initialize(consent_granted: bool) -> void:
-	# Real: MobileAds.initialize(); apply consent via UMP.
-	_available = true
-
-func is_available() -> bool:
-	return _available or OS.has_feature("editor")
-
-func show_rewarded(_ad_unit: String) -> void:
-	push_warning("AdMobPlugin stub: no native SDK in MVP toolchain.")
+## AdMob integration boundary — IMPLEMENTED natively via the
+## Poing Studios godot-admob-plugin v5.1.0 (Godot 4.7.2 template).
+##
+## Install (documented, reproducible):
+##  1. Copy `addons/admob` from the plugin release into the project
+##     (sample/ and csharp/ omitted — GDScript-only game).
+##  2. Extract `android-template-v4.7.2.zip` into `addons/admob/android/bin/`
+##     (core `ads/` network only; no mediation adapters bundled).
+##  3. Enable the AdMob editor plugin (project.godot [editor_plugins]);
+##     its export plugins inject the manifest APPLICATION_ID + gradle deps.
+##  4. Project settings used: admob/general/android/enabled=true,
+##     admob/general/android/app_id (Google sample test app ID in dev).
+##
+## Runtime wiring lives in scripts/ads/ad_service.gd ("native" backend):
+## UMP consent -> MobileAds.initialize -> preloaded Rewarded/Interstitial
+## with test ad units. Rewards are granted ONLY on verified reward callbacks.
+## Production: fill PROD_*_ID in AdService + register the real app ID in
+## the AdMob console. Never ship test IDs to production.

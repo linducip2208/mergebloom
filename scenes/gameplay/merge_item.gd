@@ -111,7 +111,7 @@ func refresh() -> void:
 			# Fallback for missing art (e.g. unimported): emoji glyph.
 			_icon.visible = false
 			_glyph.visible = true
-			_glyph.text = glyphs[mini(tier, 8) - 1]
+			_glyph.text = glyphs[clampi(tier, 1, 8) - 1]
 		var rec: Dictionary = ItemDB.get_by_id(str(item.get("item_id", "")))
 		_tier.text = "T%d" % tier
 		_tier.add_theme_color_override("font_color", Color(1, 1, 1, 0.85))
