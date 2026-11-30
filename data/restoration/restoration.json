@@ -1,0 +1,119 @@
+{
+ "areas": [
+  {
+   "id": "garden",
+   "name": "Forgotten Garden",
+   "stages": [
+    {
+     "stage": 1,
+     "unlock_level": 5,
+     "label": "Cleared"
+    },
+    {
+     "stage": 2,
+     "unlock_level": 15,
+     "label": "Restored"
+    },
+    {
+     "stage": 3,
+     "unlock_level": 25,
+     "label": "Blooming"
+    },
+    {
+     "stage": 4,
+     "unlock_level": 30,
+     "label": "Eternal"
+    }
+   ]
+  },
+  {
+   "id": "kitchen",
+   "name": "Mystic Kitchen",
+   "stages": [
+    {
+     "stage": 1,
+     "unlock_level": 10,
+     "label": "Cleaned"
+    },
+    {
+     "stage": 2,
+     "unlock_level": 26,
+     "label": "Cooking"
+    },
+    {
+     "stage": 3,
+     "unlock_level": 30,
+     "label": "Grand Feast"
+    }
+   ]
+  },
+  {
+   "id": "workshop",
+   "name": "Forest Workshop",
+   "stages": [
+    {
+     "stage": 1,
+     "unlock_level": 15,
+     "label": "Repaired"
+    },
+    {
+     "stage": 2,
+     "unlock_level": 28,
+     "label": "Humming"
+    },
+    {
+     "stage": 3,
+     "unlock_level": 30,
+     "label": "Masterwork"
+    }
+   ]
+  },
+  {
+   "id": "crystal",
+   "name": "Crystal Sanctuary",
+   "stages": [
+    {
+     "stage": 1,
+     "unlock_level": 18,
+     "label": "Lit"
+    },
+    {
+     "stage": 2,
+     "unlock_level": 20,
+     "label": "Radiant"
+    },
+    {
+     "stage": 3,
+     "unlock_level": 29,
+     "label": "Prismatic"
+    },
+    {
+     "stage": 4,
+     "unlock_level": 30,
+     "label": "Heart"
+    }
+   ]
+  },
+  {
+   "id": "sanctuary",
+   "name": "Fairy Kingdom",
+   "stages": [
+    {
+     "stage": 1,
+     "unlock_level": 23,
+     "label": "Awakened"
+    },
+    {
+     "stage": 2,
+     "unlock_level": 27,
+     "label": "Thriving"
+    },
+    {
+     "stage": 3,
+     "unlock_level": 30,
+     "label": "Eternal"
+    }
+   ]
+  }
+ ]
+}

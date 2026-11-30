@@ -1,0 +1,70 @@
+{
+ "quests": [
+  {
+   "id": "merge_10",
+   "event": "merged",
+   "need": 10,
+   "reward": {
+    "coins": 100,
+    "gems": 1,
+    "energy": 10
+   },
+   "name": "First Merges"
+  },
+  {
+   "id": "merge_100",
+   "event": "merged",
+   "need": 100,
+   "reward": {
+    "coins": 300,
+    "gems": 3,
+    "energy": 30
+   },
+   "name": "Merge Apprentice"
+  },
+  {
+   "id": "merge_500",
+   "event": "merged",
+   "need": 500,
+   "reward": {
+    "coins": 800,
+    "gems": 8,
+    "energy": 60
+   },
+   "name": "Merge Master"
+  },
+  {
+   "id": "gen_25",
+   "event": "generated",
+   "need": 25,
+   "reward": {
+    "coins": 120,
+    "gems": 1,
+    "energy": 15
+   },
+   "name": "Producer"
+  },
+  {
+   "id": "order_5",
+   "event": "order_completed",
+   "need": 5,
+   "reward": {
+    "coins": 250,
+    "gems": 3,
+    "energy": 25
+   },
+   "name": "Reliable Supplier"
+  },
+  {
+   "id": "level_5",
+   "event": "level_completed",
+   "need": 5,
+   "reward": {
+    "coins": 300,
+    "gems": 5,
+    "energy": 40
+   },
+   "name": "Explorer"
+  }
+ ]
+}

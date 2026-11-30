@@ -1,0 +1,29 @@
+{
+ "chains": [
+  {
+   "id": "garden",
+   "name": "Enchanted Garden",
+   "unlock_level": 1
+  },
+  {
+   "id": "kitchen",
+   "name": "Mystic Kitchen",
+   "unlock_level": 6
+  },
+  {
+   "id": "workshop",
+   "name": "Forest Workshop",
+   "unlock_level": 11
+  },
+  {
+   "id": "crystal",
+   "name": "Crystal Alchemy",
+   "unlock_level": 16
+  },
+  {
+   "id": "sanctuary",
+   "name": "Fairy Sanctuary",
+   "unlock_level": 21
+  }
+ ]
+}

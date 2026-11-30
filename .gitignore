@@ -1,0 +1,21 @@
+# Godot
+.godot/
+*.translation
+# Gradle / Android build outputs (regenerated on every export)
+android/build/
+android/.gradle/
+# Exports (signed artifacts never committed)
+export/*.apk
+export/*.aab
+export/*.keystore
+*.keystore
+# OS / editor
+.DS_Store
+Thumbs.db
+*~
+# Local test saves
+*.dat
+*.dat.bak
+*.dat.tmp
+# Downloaded toolchain (see docs/ANDROID_BUILD.md)
+toolchain/

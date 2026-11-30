@@ -1,0 +1,804 @@
+{
+ "levels": [
+  {
+   "id": 1,
+   "name": "First Sprout",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "garden",
+    "tier": 2,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot"
+   ],
+   "reward": {
+    "coins": 50,
+    "gems": 0,
+    "energy": 10
+   },
+   "unlock_level": 1,
+   "difficulty": 1,
+   "tutorial": [
+    "drag",
+    "merge"
+   ],
+   "intro": true,
+   "restores": []
+  },
+  {
+   "id": 2,
+   "name": "Green Fingers",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "garden",
+    "tier": 2,
+    "qty": 2
+   },
+   "generators": [
+    "garden_pot"
+   ],
+   "reward": {
+    "coins": 60,
+    "gems": 0,
+    "energy": 10
+   },
+   "unlock_level": 2,
+   "difficulty": 1,
+   "tutorial": [
+    "generator"
+   ],
+   "intro": false,
+   "restores": []
+  },
+  {
+   "id": 3,
+   "name": "Tiny Garden",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "garden",
+    "tier": 3,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot"
+   ],
+   "reward": {
+    "coins": 70,
+    "gems": 1,
+    "energy": 10
+   },
+   "unlock_level": 3,
+   "difficulty": 2,
+   "tutorial": [],
+   "intro": false,
+   "restores": []
+  },
+  {
+   "id": 4,
+   "name": "Budding Promise",
+   "objective": {
+    "type": "deliver",
+    "item_id": "garden_t3",
+    "qty": 2
+   },
+   "generators": [
+    "garden_pot"
+   ],
+   "reward": {
+    "coins": 90,
+    "gems": 1,
+    "energy": 15
+   },
+   "unlock_level": 4,
+   "difficulty": 2,
+   "tutorial": [
+    "order"
+   ],
+   "intro": false,
+   "restores": []
+  },
+  {
+   "id": 5,
+   "name": "Bloom Awakening",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "garden",
+    "tier": 4,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot"
+   ],
+   "reward": {
+    "coins": 120,
+    "gems": 2,
+    "energy": 20
+   },
+   "unlock_level": 5,
+   "difficulty": 3,
+   "tutorial": [],
+   "intro": false,
+   "restores": [
+    "garden:1"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Sweet Discovery",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "kitchen",
+    "tier": 2,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table"
+   ],
+   "reward": {
+    "coins": 120,
+    "gems": 2,
+    "energy": 20
+   },
+   "unlock_level": 6,
+   "difficulty": 2,
+   "tutorial": [
+    "new_chain_kitchen"
+   ],
+   "intro": true,
+   "restores": []
+  },
+  {
+   "id": 7,
+   "name": "Berry Work",
+   "objective": {
+    "type": "deliver",
+    "item_id": "kitchen_t2",
+    "qty": 2
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table"
+   ],
+   "reward": {
+    "coins": 140,
+    "gems": 2,
+    "energy": 20
+   },
+   "unlock_level": 7,
+   "difficulty": 3,
+   "tutorial": [],
+   "intro": false,
+   "restores": []
+  },
+  {
+   "id": 8,
+   "name": "Two Gardens",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "garden",
+    "tier": 4,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table"
+   ],
+   "reward": {
+    "coins": 150,
+    "gems": 2,
+    "energy": 25
+   },
+   "unlock_level": 8,
+   "difficulty": 3,
+   "tutorial": [],
+   "intro": false,
+   "restores": []
+  },
+  {
+   "id": 9,
+   "name": "Mixing Magic",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "kitchen",
+    "tier": 3,
+    "qty": 2
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table"
+   ],
+   "reward": {
+    "coins": 170,
+    "gems": 3,
+    "energy": 25
+   },
+   "unlock_level": 9,
+   "difficulty": 3,
+   "tutorial": [
+    "inventory"
+   ],
+   "intro": false,
+   "restores": []
+  },
+  {
+   "id": 10,
+   "name": "Kitchen Warm-Up",
+   "objective": {
+    "type": "deliver",
+    "item_id": "kitchen_t3",
+    "qty": 2
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table"
+   ],
+   "reward": {
+    "coins": 200,
+    "gems": 3,
+    "energy": 30
+   },
+   "unlock_level": 10,
+   "difficulty": 4,
+   "tutorial": [],
+   "intro": false,
+   "restores": [
+    "kitchen:1"
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Timber Call",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "workshop",
+    "tier": 2,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench"
+   ],
+   "reward": {
+    "coins": 200,
+    "gems": 3,
+    "energy": 30
+   },
+   "unlock_level": 11,
+   "difficulty": 3,
+   "tutorial": [
+    "new_chain_workshop"
+   ],
+   "intro": true,
+   "restores": []
+  },
+  {
+   "id": 12,
+   "name": "Plank Day",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "workshop",
+    "tier": 3,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench"
+   ],
+   "reward": {
+    "coins": 220,
+    "gems": 3,
+    "energy": 30
+   },
+   "unlock_level": 12,
+   "difficulty": 3,
+   "tutorial": [
+    "generator_upgrade"
+   ],
+   "intro": false,
+   "restores": []
+  },
+  {
+   "id": 13,
+   "name": "Triple Craft",
+   "objective": {
+    "type": "deliver",
+    "item_id": "workshop_t2",
+    "qty": 3
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench"
+   ],
+   "reward": {
+    "coins": 250,
+    "gems": 4,
+    "energy": 30
+   },
+   "unlock_level": 13,
+   "difficulty": 4,
+   "tutorial": [],
+   "intro": false,
+   "restores": []
+  },
+  {
+   "id": 14,
+   "name": "Furniture Dream",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "workshop",
+    "tier": 4,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench"
+   ],
+   "reward": {
+    "coins": 280,
+    "gems": 4,
+    "energy": 35
+   },
+   "unlock_level": 14,
+   "difficulty": 4,
+   "tutorial": [],
+   "intro": false,
+   "restores": []
+  },
+  {
+   "id": 15,
+   "name": "Workshop Rising",
+   "objective": {
+    "type": "deliver",
+    "item_id": "garden_t4",
+    "qty": 2
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench"
+   ],
+   "reward": {
+    "coins": 300,
+    "gems": 5,
+    "energy": 40
+   },
+   "unlock_level": 15,
+   "difficulty": 5,
+   "tutorial": [],
+   "intro": false,
+   "restores": [
+    "workshop:1",
+    "garden:2"
+   ]
+  },
+  {
+   "id": 16,
+   "name": "Crystal Whisper",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "crystal",
+    "tier": 2,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench",
+    "crystal_shrine"
+   ],
+   "reward": {
+    "coins": 300,
+    "gems": 5,
+    "energy": 40
+   },
+   "unlock_level": 16,
+   "difficulty": 4,
+   "tutorial": [
+    "new_chain_crystal"
+   ],
+   "intro": true,
+   "restores": []
+  },
+  {
+   "id": 17,
+   "name": "Blue Light",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "crystal",
+    "tier": 3,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench",
+    "crystal_shrine"
+   ],
+   "reward": {
+    "coins": 330,
+    "gems": 5,
+    "energy": 40
+   },
+   "unlock_level": 17,
+   "difficulty": 4,
+   "tutorial": [],
+   "intro": false,
+   "restores": []
+  },
+  {
+   "id": 18,
+   "name": "Sanctuary Grounds",
+   "objective": {
+    "type": "deliver",
+    "item_id": "crystal_t2",
+    "qty": 3
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench",
+    "crystal_shrine"
+   ],
+   "reward": {
+    "coins": 360,
+    "gems": 6,
+    "energy": 45
+   },
+   "unlock_level": 18,
+   "difficulty": 5,
+   "tutorial": [],
+   "intro": false,
+   "restores": [
+    "crystal:1"
+   ]
+  },
+  {
+   "id": 19,
+   "name": "Crossroads",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "workshop",
+    "tier": 4,
+    "qty": 2
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench",
+    "crystal_shrine"
+   ],
+   "reward": {
+    "coins": 380,
+    "gems": 6,
+    "energy": 45
+   },
+   "unlock_level": 19,
+   "difficulty": 5,
+   "tutorial": [],
+   "intro": false,
+   "restores": []
+  },
+  {
+   "id": 20,
+   "name": "Crystal Heart",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "crystal",
+    "tier": 4,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench",
+    "crystal_shrine"
+   ],
+   "reward": {
+    "coins": 420,
+    "gems": 7,
+    "energy": 50
+   },
+   "unlock_level": 20,
+   "difficulty": 6,
+   "tutorial": [],
+   "intro": false,
+   "restores": [
+    "crystal:2"
+   ]
+  },
+  {
+   "id": 21,
+   "name": "Fairy Lights",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "sanctuary",
+    "tier": 2,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench",
+    "crystal_shrine",
+    "fairy_tree"
+   ],
+   "reward": {
+    "coins": 420,
+    "gems": 7,
+    "energy": 50
+   },
+   "unlock_level": 21,
+   "difficulty": 5,
+   "tutorial": [
+    "new_chain_sanctuary"
+   ],
+   "intro": true,
+   "restores": []
+  },
+  {
+   "id": 22,
+   "name": "Dust to Home",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "sanctuary",
+    "tier": 3,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench",
+    "crystal_shrine",
+    "fairy_tree"
+   ],
+   "reward": {
+    "coins": 450,
+    "gems": 7,
+    "energy": 50
+   },
+   "unlock_level": 22,
+   "difficulty": 5,
+   "tutorial": [],
+   "intro": false,
+   "restores": []
+  },
+  {
+   "id": 23,
+   "name": "Grand Orders",
+   "objective": {
+    "type": "deliver",
+    "item_id": "sanctuary_t2",
+    "qty": 3
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench",
+    "crystal_shrine",
+    "fairy_tree"
+   ],
+   "reward": {
+    "coins": 480,
+    "gems": 8,
+    "energy": 55
+   },
+   "unlock_level": 23,
+   "difficulty": 6,
+   "tutorial": [],
+   "intro": false,
+   "restores": [
+    "sanctuary:1"
+   ]
+  },
+  {
+   "id": 24,
+   "name": "Lantern Night",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "sanctuary",
+    "tier": 4,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench",
+    "crystal_shrine",
+    "fairy_tree"
+   ],
+   "reward": {
+    "coins": 520,
+    "gems": 8,
+    "energy": 55
+   },
+   "unlock_level": 24,
+   "difficulty": 6,
+   "tutorial": [],
+   "intro": false,
+   "restores": []
+  },
+  {
+   "id": 25,
+   "name": "Master Crafter",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "crystal",
+    "tier": 5,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench",
+    "crystal_shrine",
+    "fairy_tree"
+   ],
+   "reward": {
+    "coins": 550,
+    "gems": 9,
+    "energy": 60
+   },
+   "unlock_level": 25,
+   "difficulty": 7,
+   "tutorial": [],
+   "intro": false,
+   "restores": [
+    "garden:3"
+   ]
+  },
+  {
+   "id": 26,
+   "name": "Feast Day",
+   "objective": {
+    "type": "deliver",
+    "item_id": "kitchen_t4",
+    "qty": 2
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench",
+    "crystal_shrine",
+    "fairy_tree"
+   ],
+   "reward": {
+    "coins": 600,
+    "gems": 10,
+    "energy": 60
+   },
+   "unlock_level": 26,
+   "difficulty": 7,
+   "tutorial": [],
+   "intro": false,
+   "restores": [
+    "kitchen:2"
+   ]
+  },
+  {
+   "id": 27,
+   "name": "Sanctuary Grand",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "sanctuary",
+    "tier": 5,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench",
+    "crystal_shrine",
+    "fairy_tree"
+   ],
+   "reward": {
+    "coins": 650,
+    "gems": 10,
+    "energy": 65
+   },
+   "unlock_level": 27,
+   "difficulty": 8,
+   "tutorial": [],
+   "intro": false,
+   "restores": [
+    "sanctuary:2"
+   ]
+  },
+  {
+   "id": 28,
+   "name": "Eternal Push",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "garden",
+    "tier": 6,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench",
+    "crystal_shrine",
+    "fairy_tree"
+   ],
+   "reward": {
+    "coins": 700,
+    "gems": 12,
+    "energy": 70
+   },
+   "unlock_level": 28,
+   "difficulty": 8,
+   "tutorial": [],
+   "intro": false,
+   "restores": [
+    "workshop:2"
+   ]
+  },
+  {
+   "id": 29,
+   "name": "Heart of Magic",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "crystal",
+    "tier": 6,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench",
+    "crystal_shrine",
+    "fairy_tree"
+   ],
+   "reward": {
+    "coins": 800,
+    "gems": 14,
+    "energy": 80
+   },
+   "unlock_level": 29,
+   "difficulty": 9,
+   "tutorial": [],
+   "intro": false,
+   "restores": [
+    "crystal:3"
+   ]
+  },
+  {
+   "id": 30,
+   "name": "Eternal Bloom",
+   "objective": {
+    "type": "collect_tier",
+    "chain": "sanctuary",
+    "tier": 6,
+    "qty": 1
+   },
+   "generators": [
+    "garden_pot",
+    "kitchen_table",
+    "workshop_bench",
+    "crystal_shrine",
+    "fairy_tree"
+   ],
+   "reward": {
+    "coins": 1000,
+    "gems": 20,
+    "energy": 100
+   },
+   "unlock_level": 30,
+   "difficulty": 10,
+   "tutorial": [],
+   "intro": false,
+   "restores": [
+    "sanctuary:3",
+    "garden:4",
+    "kitchen:3",
+    "workshop:3",
+    "crystal:4"
+   ]
+  }
+ ]
+}

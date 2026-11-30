@@ -1,0 +1,33 @@
+name: Merge & Bloom QA Gate
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Offline validation gate (no engine needed)
+        run: |
+          python tools/validate.py
+          python tools/simulate_playthrough.py
+  godot-tests:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import project
+        run: godot --headless --path . --import
+      - name: Headless GDScript suites
+        run: |
+          godot --headless --path . -s tests/test_merge_engine.gd
+          godot --headless --path . -s tests/test_levels.gd
+          godot --headless --path . -s tests/test_save_economy.gd
+          timeout 120 godot --headless --path . tests/test_playthrough.tscn --quit-after 600
+      - name: Scene load checks (catches runtime wiring errors)
+        run: |
+          timeout 60 godot --headless --path . res://scenes/boot/boot.tscn --quit-after 60 2>&1 | tee boot.log; test ${PIPESTATUS[0]} -eq 0
+          timeout 60 godot --headless --path . res://scenes/gameplay/gameplay.tscn --quit-after 60 2>&1 | tee play.log; test ${PIPESTATUS[0]} -eq 0
+          ! grep -q "SCRIPT ERROR" boot.log play.log

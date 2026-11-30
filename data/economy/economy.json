@@ -1,0 +1,7 @@
+{
+ "economy": {
+  "max_energy": 100,
+  "regen_s": 180,
+  "notes": "No pay-to-win: gems optional, never required."
+ }
+}
