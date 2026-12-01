@@ -43,7 +43,7 @@ func _build() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 	var sub := Label.new()
-	sub.text = "A cozy magical merge adventure"
+	sub.text = "A cozy magical merge adventure • PIPELINE-PROBE"
 	sub.add_theme_font_size_override("font_size", 24)
 	sub.add_theme_color_override("font_color", Color(0.9, 0.85, 1))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

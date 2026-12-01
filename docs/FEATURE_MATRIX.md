@@ -22,7 +22,7 @@
 | Main menu / level select / HUD / pause | COMPLETE | scenes/menus, gameplay |
 | Tutorial overlays | COMPLETE | level `tutorial` flags + InfoPanel |
 | Settings / privacy / consent | COMPLETE | InfoPanel; `android/AdMobPlugin.gd` stub |
-| Rewarded ads (native Poing v5.1 + stub) | VERIFIED show+callback on-device, grant check running | Test video plays to end card; SDK "Reward granted" + logcat `rewarded EARNED (verified)`/`DISMISSED` + auto-reload; +30 save/HUD check in progress (QA_REPORT 2026-12-01) |
+| Rewarded ads (native Poing v5.1 + stub) | VERIFIED end-to-end on-device | Test video → end card with SDK "Reward granted"; logcat `showing` → `rewarded EARNED (verified)` → `DISMISSED` → reload; save 64 → 94 (+30) with live HUD refresh |
 | Interstitial ads (native + stub) | COMPLETE (test ads) | Same backend; shown only at natural breaks |
 | Audio music+SFX+mute | COMPLETE | 9 generated WAVs, AudioService |
 | Merge/spawn/reward animations | COMPLETE | pop_in/flash_merge tweens, chest via InfoPanel |
