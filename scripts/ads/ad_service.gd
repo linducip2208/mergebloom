@@ -25,6 +25,7 @@ var interstitial_shown_today: int = 0
 var _day_key := ""
 var _rewarded_ad = null
 var _interstitial_ad = null
+var _reward_listener = null
 var _initialized := false
 
 func _ready() -> void:
@@ -144,9 +145,30 @@ func show_rewarded(placement: String, on_reward: Callable) -> void:
 	rewarded_state = AdState.SHOWING
 	var listener := OnUserEarnedRewardListener.new()
 	listener.on_user_earned_reward = func(_item: RewardedItem) -> void:
+		print("[AdService] rewarded EARNED (verified) (", placement, ")")
 		EventBus.ad_reward_earned.emit(placement)
 		AnalyticsService.track("rewarded_ad_completed", {"placement": placement})
 		on_reward.call({"ok": true, "placement": placement, "verified": true})
+	_reward_listener = listener
+	var fs := FullScreenContentCallback.new()
+	fs.on_ad_dismissed_full_screen_content = func() -> void:
+		print("[AdService] rewarded DISMISSED (", placement, ")")
+		if _rewarded_ad != null:
+			_rewarded_ad.destroy()
+			_rewarded_ad = null
+		_reward_listener = null
+		rewarded_state = AdState.IDLE
+		preload_rewarded()
+	fs.on_ad_failed_to_show_full_screen_content = func(_e: AdError) -> void:
+		print("[AdService] rewarded show FAILED (", placement, ")")
+		on_reward.call({"ok": false, "reason": "show_failed"})
+		if _rewarded_ad != null:
+			_rewarded_ad.destroy()
+			_rewarded_ad = null
+		_reward_listener = null
+		rewarded_state = AdState.IDLE
+		preload_rewarded()
+	_rewarded_ad.full_screen_content_callback = fs
 	_rewarded_ad.show(listener)
 
 # ---------- Interstitial ----------

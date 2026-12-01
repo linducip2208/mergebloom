@@ -16,7 +16,8 @@
 - Global-class load order, `Object.get` override, boot scene-change timing, tier key `"1.0"` normalization.
 
 ## [Unreleased] — Play release cut
-### Fixed (static audit 2026-11-30, no engine needed)
+### Fixed (static audit 2026-11-30 + device proof 2026-12-01, no engine needed unless noted)
+- CRITICAL progression: `Array in/has` uses strict typed compare (`1 in [1.0]` → false), so every save reload (JSON floats) locked all levels past L1. Fixed by normalizing `completed_levels` to int on load (`save_system.gd`); verified in-engine + on device.
 - Save backup-restore path now uses canonical checksum (was non-canonical → valid backups rejected).
 - Drag-onto-same merge now always consumes 3 distinct cells (was duplicate-index risk).
 - Generator `produce` returns `no_result_item` for unknown chain (was placing empty item id).

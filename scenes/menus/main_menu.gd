@@ -5,8 +5,16 @@ var _daily_btn: Button
 var _status: Label
 
 func _ready() -> void:
+	if not EventBus.energy_changed.is_connected(_on_balances_changed):
+		EventBus.energy_changed.connect(_on_balances_changed)
+		EventBus.coins_changed.connect(_on_balances_changed)
+		EventBus.gems_changed.connect(_on_balances_changed)
 	_build()
 	_refresh()
+
+func _on_balances_changed(_a: int = 0, _b: int = 0) -> void:
+	if is_instance_valid(_status):
+		_refresh()
 
 func _build() -> void:
 	var bg_tex := load("res://assets/backgrounds/menu.svg") as Texture2D

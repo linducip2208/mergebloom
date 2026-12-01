@@ -84,6 +84,15 @@ func _validate_and_migrate(parsed: Dictionary) -> bool:
 	# Deep-merge player keys so new keys always exist.
 	for k in payload.get("player", {}).keys():
 		data["player"][k] = payload["player"][k]
+	# JSON has no int/float distinction: every number reloads as float, but
+	# Array `in`/`has` uses strict typed comparison (1 not in [1.0]), which
+	# broke ALL level unlocks after every restart. Normalize id lists to int.
+	var comp: Array = data["player"].get("completed_levels", [])
+	var fixed: Array = []
+	for c in comp:
+		fixed.append(int(c))
+	data["player"]["completed_levels"] = fixed
+	print("[FixProbe] normalized completed=", fixed)
 	data["version"] = SAVE_VERSION
 	data["saved_at"] = payload.get("saved_at", 0)
 	return true
